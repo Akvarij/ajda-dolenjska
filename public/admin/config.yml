@@ -221,29 +221,6 @@ collections:
       - { label: 'Podatek o datoteki (na primer PDF, 1,2 MB)', name: fileInfo, widget: string, required: false }
       - { label: Premakni v arhiv, name: archived, widget: boolean, default: false }
 
-  # -------------------------------------------------------------- Video in avdio
-  - name: media
-    hide: true # edited in code
-    label: Video in avdio
-    label_singular: Posnetek
-    folder: src/content/media
-    extension: md
-    create: true
-    slug: '{{slug}}'
-    summary: '{{date}} · {{title}}'
-    fields:
-      - { label: Naslov, name: title, widget: string }
-      - label: Vrsta
-        name: kind
-        widget: select
-        options:
-          - { label: Video, value: video }
-          - { label: Avdio, value: avdio }
-      - { label: Datum, name: date, widget: datetime, date_format: 'YYYY-MM-DD', format: 'YYYY-MM-DD', time_format: false }
-      - { label: Kratek opis, name: description, widget: text }
-      - { label: Povezava, name: url, widget: string, hint: 'Video: povezava na YouTube ali Vimeo. Avdio: neposredna povezava na datoteko .mp3.' }
-      - { label: Trajanje (na primer 42 min), name: duration, widget: string, required: false }
-
   # ----------------------------------------------------------- Besedilne strani
   - name: pages
     hide: true # edited in code

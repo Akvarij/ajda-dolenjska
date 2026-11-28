@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+import { rehypeProse } from './src/lib/rehype-prose.js';
+
 // The GitHub Pages preview builds with SITE and BASE set (.github/workflows/deploy.yml).
 // Without them the build targets the real domain at its root.
 const site = process.env.SITE ?? 'https://www.ajda-dolenjska.si';
@@ -29,7 +31,7 @@ export default defineConfig({
   base,
   trailingSlash: 'always',
   build: { format: 'directory' },
-  markdown: { rehypePlugins: [rehypeBase] },
+  markdown: { rehypePlugins: [rehypeProse, rehypeBase] },
   // Old WordPress URLs keep working. Astro doesn't add the base to redirect targets.
   redirects: Object.fromEntries(
     Object.entries({

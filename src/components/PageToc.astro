@@ -1,0 +1,109 @@
+---
+import type { TocEntry } from '@/lib/toc.js';
+
+interface Props {
+  entries: TocEntry[];
+}
+const { entries } = Astro.props;
+---
+
+<nav class="page-toc" aria-labelledby="page-toc-title">
+  <p class="page-toc__title" id="page-toc-title">Na tej strani</p>
+  <ol>
+    {
+      entries.map((e) => (
+        <li>
+          <a href={`#${e.slug}`}>{e.text}</a>
+          {e.children.length > 0 && (
+            <ol>
+              {e.children.map((c) => (
+                <li>
+                  <a href={`#${c.slug}`}>{c.text}</a>
+                </li>
+              ))}
+            </ol>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  // Marks the chapter being read; without this the list is still plain working links
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.page-toc a')].map((a) => [
+      decodeURIComponent(a.hash.slice(1)),
+      a,
+    ]),
+  );
+  const headings = [...links.keys()]
+    .map((id) => document.getElementById(id))
+    .filter((h): h is HTMLElement => h !== null);
+
+  // The chapter being read: the last heading that has passed the top third of the screen
+  const mark = () => {
+    const line = window.innerHeight / 3;
+    const current = headings.filter((h) => h.getBoundingClientRect().top < line).at(-1);
+
+    links.forEach((a) => a.removeAttribute('aria-current'));
+
+    if (current) {
+      links.get(current.id)?.setAttribute('aria-current', 'location');
+    }
+  };
+
+  let queued = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (queued) {
+        return;
+      }
+
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        mark();
+      });
+    },
+    { passive: true },
+  );
+  mark();
+</script>
+
+<style>
+  .page-toc {
+    padding: 1.1rem 1.25rem;
+    border-left: 3px solid var(--tone, var(--c-olive));
+    font-size: var(--fs-min);
+  }
+  .page-toc__title {
+    margin: 0 0 0.6rem;
+    font-weight: 800;
+    color: var(--c-ink);
+  }
+  .page-toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .page-toc ol ol {
+    padding-left: 0.9rem;
+  }
+  .page-toc a {
+    display: block;
+    padding: 0.3rem 0;
+    color: var(--c-ink-soft);
+    text-decoration: none;
+    line-height: 1.35;
+  }
+  .page-toc a:hover {
+    color: var(--c-link);
+    text-decoration: underline;
+  }
+  .page-toc a[aria-current] {
+    color: var(--c-ink);
+    font-weight: 700;
+  }
+</style>

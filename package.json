@@ -10,7 +10,7 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "test": "astro sync && node --test scripts/cms-config.test.mjs scripts/optional-field.test.mjs",
+    "test": "astro sync && node --test scripts/cms-config.test.mjs scripts/optional-field.test.mjs scripts/nav.test.mjs scripts/toc.test.mjs scripts/rehype-prose.test.mjs scripts/person-card.test.mjs scripts/pages-corpus.test.mjs",
     "astro": "astro"
   },
   "dependencies": {
@@ -21,8 +21,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@astrojs/markdown-remark": "^6.3.11",
+    "hast-util-from-html": "^2.0.3",
+    "hast-util-to-text": "^4.0.2",
     "js-yaml": "^4.3.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "unist-util-visit": "^5.1.0"
   },
   "overrides": {
     "sharp": "^0.35.5"

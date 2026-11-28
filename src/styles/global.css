@@ -677,6 +677,162 @@ a:hover {
   margin-top: 1.6em;
 }
 
+/* Chapters: each ## with its text (src/lib/rehype-prose.js), marked by a short bar in the section's colour */
+.prose .chapter {
+  margin-top: 3.25rem;
+}
+.prose > .chapter:first-child {
+  margin-top: 0;
+}
+.prose .chapter > h2:first-child {
+  margin-top: 0;
+}
+.prose .chapter > h2:first-child::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 5px;
+  margin-bottom: 0.85rem;
+  border-radius: 3px;
+  background: var(--tone, var(--c-olive));
+}
+.prose .subchapter {
+  margin-top: 2rem;
+}
+.prose .subchapter > h3:first-child {
+  margin-top: 0;
+}
+
+/* A list of only links: one card per link */
+.prose .link-list {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+.prose .link-list li {
+  margin: 0;
+}
+.prose .link-list p {
+  margin: 0;
+}
+.prose .link-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.15rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.prose .link-list a::after {
+  content: '→';
+  flex: none;
+}
+.prose .link-list a:hover,
+.prose .link-list a:focus-visible {
+  background: var(--tone-tint, var(--c-olive-tint));
+}
+
+/* A quote with its author as the caption */
+.prose .quote {
+  margin: 1.8em 0;
+}
+.prose .quote blockquote {
+  margin: 0;
+}
+.prose .quote figcaption {
+  margin-top: 0.6rem;
+  padding-left: calc(1.5rem + 5px);
+  font-weight: 700;
+  color: var(--c-ink-soft);
+}
+
+/* People template: each person a card, the portrait (or initials) beside name, role and key facts */
+.prose .person {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.prose .person__head {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  margin-bottom: 1.4rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--c-line);
+}
+.prose .person__portrait {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 6.5rem;
+  height: 6.5rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--tone, var(--c-olive));
+}
+.prose .person__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+.prose .person__initials {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+.prose .person__intro h2 {
+  margin: 0.2rem 0 0;
+}
+.prose .dates {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--c-ink-soft);
+  white-space: nowrap;
+}
+.prose .person__role {
+  margin: 0.4rem 0 0;
+  color: var(--c-link);
+}
+.prose .person__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.prose .person__facts li {
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--tone-tint, var(--c-olive-tint));
+  font-size: var(--fs-min);
+}
+.prose .person .subchapter {
+  padding: 1.15rem 1.4rem;
+  border-radius: var(--radius);
+  background: var(--tone-tint, var(--c-olive-tint));
+}
+.prose .person > :last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 560px) {
+  .prose .person__head {
+    flex-direction: column;
+  }
+}
+
 /* ---------- forms ---------- */
 
 .form {
