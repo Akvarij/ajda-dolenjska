@@ -1,5 +1,5 @@
 ---
-title: Kmetije članice poleti
+title: Kmetije poleti
 date: 2026-07-12
 summary: Poletni obisk kmetij.
 photos:

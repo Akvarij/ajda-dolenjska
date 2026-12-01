@@ -14,12 +14,11 @@ const d = farm.data;
 ---
 
 <article class="card" data-tone="green">
-  {/* No photo on farm cards until the farms send their own; the farm page still shows one if it has it. */}
+  {/* No photo on farm cards: only a few farms have one, so the grid would look uneven. The farm page shows it. */}
   <div class="card__body">
     <div class="meta">
       <Icon name="pin" size={20} />
       <span>{d.city}</span>
-      {d.certifications.map((c) => <span class="badge badge--yellow">{c}</span>)}
     </div>
     <Heading><a href={url(`/kmetije/${farm.id}/`)}>{d.name}</a></Heading>
     <p>{d.summary}</p>

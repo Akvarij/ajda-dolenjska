@@ -34,10 +34,10 @@ export default defineConfig({
   redirects: Object.fromEntries(
     Object.entries({
       '/pridelovalci': '/kmetije/',
-      '/ekoloska-kmetija-krese': '/kmetije/ekoloska-kmetija-krese/',
+      '/ekoloska-kmetija-krese': '/kmetije/',
       '/ekoloska-kmetija-gregorcic': '/kmetije/ekoloska-kmetija-gregorcic/',
       '/ekoloska-kmetija-mehak': '/kmetije/ekoloska-kmetija-mehak/',
-      '/ekoloska-kmetija-zupan': '/kmetije/ekoloska-kmetija-zupan/',
+      '/ekoloska-kmetija-zupan': '/kmetije/',
       '/ekoloska-kmetija-franko': '/kmetije/ekoloska-kmetija-franko/',
       '/kontakti': '/drustvo/kontakt/',
       '/setveni-koledar': '/biodinamika/pomembne-osebnosti/',

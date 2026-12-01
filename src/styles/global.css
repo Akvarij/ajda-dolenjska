@@ -587,7 +587,10 @@ a:hover {
   color: var(--c-link);
   font-weight: 700;
 }
+/* `width: auto` overrides the width attribute, so a tall photo shrinks whole instead of being squashed */
 .prose img {
+  width: auto;
+  max-height: 36rem;
   border-radius: var(--radius);
 }
 .prose blockquote {

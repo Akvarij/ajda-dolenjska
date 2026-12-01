@@ -42,7 +42,7 @@ Vsaka sprememba na veji `main` se samodejno objavi prek [.github/workflows/deplo
 | --------------------- | -------------------------------------------------- | ---------------------------------------------------- |
 | `events/`             | dogodki, tečaji, delavnice, izleti, srečanja       | koledar, Dejavnosti, domača stran, `.ics` za koledar |
 | `news/`               | novice (`kind: novica`) in članki (`kind: clanek`) | Aktualno; po enem letu samodejno v Arhiv             |
-| `farms/`              | kmetije članice                                    | Kmetije, zemljevid, domača stran                     |
+| `farms/`              | ekološke kmetije                                   | Kmetije, zemljevid, domača stran                     |
 | `albums/`             | foto galerije                                      | Aktualno → Fotografije                               |
 | `documents/`          | datoteke za prenos (PDF ...)                       | Gradiva, Arhiv. Datoteko dajte v `public/dokumenti/` |
 | `media/`              | video (YouTube/Vimeo) in avdio (.mp3)              | Aktualno → Video in avdio                            |
@@ -57,8 +57,8 @@ type: delavnica # dogodek | izobrazevanje | delavnica | izlet | srecanje
 date: 2027-04-10
 time: '09:00'
 endTime: '12:00'
-location: Kmetija Zupan
-address: Gorenja vas pri Šmarjeti 13, 8220 Šmarješke Toplice
+location: Kmetija Gregorčič
+address: Gorenja vas pri Šmarjeti 7, 8220 Šmarješke Toplice
 summary: 'Kratek opis za seznam in iskanje.'
 registration:
     required: true

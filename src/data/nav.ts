@@ -185,7 +185,7 @@ export const nav: NavSection[] = [
         label: 'Kaj ponujamo',
         href: '/dejavnosti/kaj-ponujamo/',
         icon: 'basket',
-        description: 'Preparati, pridelki in izdelki naših kmetij ter svetovanje.',
+        description: 'Preparati, pridelki in izdelki ekoloških kmetij ter svetovanje.',
       },
       {
         label: 'Sodelovanje z ustanovami',
@@ -200,7 +200,7 @@ export const nav: NavSection[] = [
     label: 'Kmetije',
     href: '/kmetije/',
     icon: 'farm',
-    description: 'Biodinamične in ekološke kmetije članice društva: kje so, kaj pridelujejo in kako jih kontaktirati.',
+    description: 'Ekološke kmetije, ki uporabljajo tudi biodinamične metode: kje so, kaj pridelujejo in kako jih kontaktirati.',
     children: [
       {
         label: 'Predstavitev kmetij',
