@@ -67,7 +67,7 @@ collections:
       - { label: Naslov, name: title, widget: string, hint: 'Kratko ime dogodka, na primer »Delavnica izdelave preparatov«.' }
       - { label: Datum, name: date, widget: datetime, date_format: 'YYYY-MM-DD', format: 'YYYY-MM-DD', time_format: false, hint: 'Prvi dan dogodka.' }
       - { label: Začetek (ura), name: time, widget: string, required: false, hint: 'Na primer 09:00 (z dvopičjem, ne s piko).', pattern: ['^\d{1,2}:\d{2}$', 'Vpišite uro z dvopičjem, na primer 09:00'] }
-      - { label: Lokacija (ime kraja), name: location, widget: string, hint: 'Na primer »Šmarješke Toplice« ali »Kmetija Krese, Gabrje«.' }
+      - { label: Lokacija (ime kraja), name: location, widget: string, hint: 'Na primer »Šmarješke Toplice« ali »Posestvo Čudovan, Čadraže«.' }
       - { label: Kratek opis, name: summary, widget: text, hint: 'Ena ali dve povedi. Prikaže se na seznamu dogodkov.' }
       - { label: Podroben opis, name: body, widget: markdown, required: false, hint: 'Program, kaj prinesti, kako do tja ...' }
       - label: Vrsta
@@ -167,10 +167,9 @@ collections:
       - { label: Spletna stran, name: website, widget: string, required: false, hint: 'Celoten naslov, na primer https://www.moja-kmetija.si' }
       - { label: Ponudba (pridelki in izdelki), name: offer, widget: list, required: false }
       - { label: Storitve, name: services, widget: list, required: false }
-      - { label: Certifikati (na primer Demeter), name: certifications, widget: list, required: false }
       - { label: Fotografija, name: image, widget: image, required: false }
       - { label: Opis fotografije, name: imageAlt, widget: string, required: false }
-      - { label: Predstavitev, name: body, widget: markdown }
+      - { label: Predstavitev, name: body, widget: markdown, required: false }
 
   # ------------------------------------------------------------------ Galerije
   - name: albums

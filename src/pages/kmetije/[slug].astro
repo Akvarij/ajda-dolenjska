@@ -21,13 +21,15 @@ const d = farm.data;
 const { Content } = await render(farm);
 const address = `${d.street}, ${d.postal} ${d.city}`;
 const related = (await getPosts()).filter((p) => p.data.relatedFarm?.id === farm.id);
+// A body with only front matter can still be '\n'
+const hasText = Boolean(farm.body?.trim()) || d.services.length > 0;
 ---
 
 <BaseLayout title={d.name} description={d.summary}>
   <PageHeader
     title={d.name}
     lead={d.summary}
-    eyebrow={d.certifications.join(' · ') || 'Kmetija članica'}
+    eyebrow={d.city}
     crumbs={[{ label: 'Kmetije', href: '/kmetije/' }, { label: d.name }]}
   />
 
@@ -84,22 +86,24 @@ const related = (await getPosts()).filter((p) => p.data.relatedFarm?.id === farm
         }
       </ul>
 
-      <div class:list={['farm-layout', d.image && 'farm-layout--image']}>
-        <div class="prose">
-          <Content />
-          {
-            d.services.length > 0 && (
-              <>
-                <h2>Storitve</h2>
-                <ul>{d.services.map((s) => <li>{s}</li>)}</ul>
-              </>
-            )
-          }
-        </div>
+      <div class:list={['farm-layout', hasText && d.image && 'farm-layout--image']}>
+        {
+          hasText && (
+            <div class="prose">
+              <Content />
+              {d.services.length > 0 && (
+                <>
+                  <h2>Storitve</h2>
+                  <ul>{d.services.map((s) => <li>{s}</li>)}</ul>
+                </>
+              )}
+            </div>
+          )
+        }
         {
           d.image && (
             <figure class="farm-photo">
-              <Pic image={d.image} alt={d.imageAlt} ratio="4 / 5" sizes="(min-width: 960px) 30vw, 100vw" loading="eager" />
+              <Pic image={d.image} alt={d.imageAlt} ratio="4 / 5" sizes="22rem" loading="eager" />
             </figure>
           )
         }
@@ -123,7 +127,7 @@ const related = (await getPosts()).filter((p) => p.data.relatedFarm?.id === farm
 
   <NextStep
     variant="farm"
-    next={{ href: '/kmetije/', label: 'Poglejte še druge kmetije', description: 'Vse kmetije članice z ponudbo in kontakti.' }}
+    next={{ href: '/kmetije/', label: 'Poglejte še druge kmetije', description: 'Vse kmetije s ponudbo in kontakti.' }}
   />
 </BaseLayout>
 
@@ -181,6 +185,7 @@ const related = (await getPosts()).filter((p) => p.data.relatedFarm?.id === farm
     }
   }
   .farm-photo {
+    max-width: 22rem;
     margin: 0;
   }
   .farm-photo :global(.pic) {

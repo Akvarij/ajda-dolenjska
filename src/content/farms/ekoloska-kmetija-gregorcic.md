@@ -1,8 +1,8 @@
 ---
-name: "Ekološka kmetija Gregorčič"
+name: "Ekološka kmetija Jože Gregorčič"
 owner: "Jože Gregorčič"
-summary: "Biodinamična kmetija z Demeter certifikatom: moke, orehi in vino."
-order: 2
+summary: "Ekološke moke, zdrobi in kaše ter kaki."
+order: 1
 street: Gorenja vas pri Šmarjeti 7
 postal: "8220"
 city: Šmarješke Toplice
@@ -10,16 +10,14 @@ phones:
   - number: "040 458 598"
 email: joze.jojo@gmail.com
 offer:
-  - Pirina moka
-  - Ržena moka
   - Ajdova moka
-  - Mešane moke
-  - Orehi
-  - Vino
-certifications:
-  - Demeter
+  - Pirina moka (bela in polnozrnata)
+  - Koruzna moka
+  - Moka iz pšenice enozrnice
+  - Ajdov in koruzni zdrob
+  - Prosena kaša
+  - Ješprenj
+  - Kaki
+image: ../../assets/farms/gregorcic-stojnica.jpg
+imageAlt: "Jože Gregorčič ob stojnici z moko in kakiji pred domačijo"
 ---
-
-Vedno smo imeli željo živeti v sožitju z naravo. Leta 2000 smo opravili ekološko izobraževanje in začeli s pridelavo po ekoloških standardih.
-
-Ko smo v ekološko kmetovanje vpeljali vinogradništvo, smo leta 2012 prišli v ekološko kontrolo. **Od leta 2012 kmetujemo po biodinamični metodi**, od leta 2013 smo člani društva Ajda Dolenjska, od leta 2014 pa imamo **certifikat Demeter**.

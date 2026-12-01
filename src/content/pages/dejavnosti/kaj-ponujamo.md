@@ -1,6 +1,6 @@
 ---
 title: "Kaj ponujamo"
-lead: "Znanje, preparati, pridelki in druženje. Vse, kar društvo in njegove kmetije ponujajo, na enem mestu."
+lead: "Znanje, preparati, pridelki in druženje. Vse, kar ponujajo društvo in ekološke kmetije, na enem mestu."
 nextStep: learn
 ---
 
@@ -12,9 +12,9 @@ Za vse, ki se z biodinamiko šele spoznavajo, pripravljamo **začetni tečaj bio
 
 Skupaj izdelujemo biodinamične preparate, člani pa se na delavnicah naučijo, kako jih uporabljati, in lahko kupijo setveni koledar. Za nasvete o vrtu in njivi nas [kontaktirajte](/drustvo/kontakt/).
 
-## Pridelki in izdelki naših kmetij
+## Pridelki in izdelki ekoloških kmetij
 
-Pri kmetijah članicah lahko neposredno kupite moko, žita, zelenjavo, jajca, meso, orehe in vino. Vsaka kmetija ima svojo ponudbo in kontakt.
+Na ekoloških kmetijah lahko neposredno kupite moko in žita, meso, jajca, zelenjavo, sadje, vino in med. Vsaka kmetija ima svojo ponudbo in kontakt.
 
 <div class="btn-row">
   <a class="btn btn--primary" href="/kmetije/">Poglej kmetije</a>

@@ -19,7 +19,7 @@ const farms = (await getCollection('farms')).sort((a, b) => a.data.order - b.dat
   {
     site.farmsMapEmbed && (
       <section class="map" aria-label="Zemljevid vseh kmetij">
-        <MapEmbed embedUrl={site.farmsMapEmbed} title="Zemljevid kmetij članic" />
+        <MapEmbed embedUrl={site.farmsMapEmbed} title="Zemljevid kmetij" />
       </section>
     )
   }

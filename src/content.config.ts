@@ -96,7 +96,7 @@ const news = defineCollection({
     }),
 });
 
-/** Member farms. The Markdown body is the farm's own description. */
+/** Farms on the society's list. The Markdown body is optional extra text about the farm. */
 const farms = defineCollection({
   loader: md('farms'),
   schema: ({ image }) =>
@@ -114,7 +114,6 @@ const farms = defineCollection({
       /** What visitors can buy, shown as chips. */
       offer: z.array(z.string()).default([]),
       services: z.array(z.string()).default([]),
-      certifications: z.array(z.string()).default([]),
       image: optional(image()),
       imageAlt: z.string().default(''),
     }),

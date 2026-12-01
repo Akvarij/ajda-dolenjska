@@ -1,20 +1,22 @@
 ---
 name: "Ekološka kmetija Mehak"
-summary: "Družinska ekološka kmetija: poljedelstvo, živinoreja in vinogradništvo."
-order: 3
+summary: "Meso in mesnine, ozimnica in zelenjava, vino, sadje in marmelade."
+order: 5
 street: Gorenje Dole 22
 postal: "8275"
 city: Škocjan
 phones:
   - number: "051 339 593"
-email: jan.mehak@gmail.com
+email: mehak.kmetija@gmail.com
+website: https://www.kmetijamehak.si/sl
 offer:
-  - Meso (perutnina, svinjina, govedina, zajec)
-  - Suhomesnati izdelki in klobase
-  - Jajca
-  - Moka (pšenica, pira, ajda)
-  - Vino (modra frankinja, regent)
-  - Sezonska zelenjava
+  - Meso krškopolskega prašiča
+  - Piščančje meso
+  - Govedina in teletina
+  - Suhe in dimljene mesnine
+  - Paštete in namazi
+  - Meso, pripravljeno za žar in kuhinjo
+  - Ozimnica in druga zelenjava
+  - Vino
+  - Sadje in marmelade
 ---
-
-Smo družinska ekološka kmetija, ki se ukvarja z **ekološkim poljedelstvom, živinorejo in vinogradništvom**.
