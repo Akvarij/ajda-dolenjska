@@ -7,7 +7,7 @@ Prenova strani [ajda-dolenjska.si](https://www.ajda-dolenjska.si/) v [Astro](htt
 ```bash
 npm install
 npm run dev        # http://localhost:4321
-npm run build      # preveri tipe in zgradi v dist/
+npm run build      # preveri tipe, zgradi v dist/ in preveri preusmeritve
 npm run preview    # ogled zgrajene strani
 ```
 
@@ -118,7 +118,7 @@ Zemljevidi (Google) in video (YouTube/Vimeo) se naložijo šele po kliku na gumb
 
 ## Starejši naslovi
 
-Stari naslovi WordPress (`/pridelovalci`, `/ekoloska-kmetija-*`, `/kontakti`, `/setveni-koledar`, `/category/galerija`) so preusmerjeni v [astro.config.mjs](astro.config.mjs).
+Stari naslovi WordPress (`/pridelovalci`, `/ekoloska-kmetija-*`, `/kontakti`, `/setveni-koledar`, `/category/galerija`) so preusmerjeni v [astro.config.mjs](astro.config.mjs). Po vsaki gradnji `scripts/redirects.test.mjs` preveri, da vsaka preusmeritev vodi na stran, ki obstaja; če stran izbrišete, preusmeritev usmerite drugam.
 
 ## Predloge, ki jih je treba zamenjati
 
