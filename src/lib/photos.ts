@@ -12,7 +12,7 @@ const hashOf = (seed: string | number) =>
   [...String(seed)].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
 
 /**
- * A library photo for content without its own (news, farms, media). The same seed always gets
+ * A library photo for content without its own (news, farms). The same seed always gets
  * the same photo, so a post keeps its picture between builds.
  */
 export const libraryPhotoFor = (seed: string | number): ImageMetadata =>

@@ -1,6 +1,6 @@
 # Knjižnica fotografij
 
-Fotografije narave, kmetovanja, rastlin in pridelave hrane. Novice, članki, kmetije in posnetki,
+Fotografije narave, kmetovanja, rastlin in pridelave hrane. Novice, članki in kmetije,
 ki nimajo svoje slike, dobijo eno od fotografij iz te mape in iz nadrejene mape `photos/`.
 Vsaka objava dobi vedno isto fotografijo, sosednje pa praviloma različne.
 

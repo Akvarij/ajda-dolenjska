@@ -45,8 +45,17 @@ Vsaka sprememba na veji `main` se samodejno objavi prek [.github/workflows/deplo
 | `farms/`              | ekološke kmetije                                   | Kmetije, zemljevid, domača stran                     |
 | `albums/`             | foto galerije                                      | Aktualno → Fotografije                               |
 | `documents/`          | datoteke za prenos (PDF ...)                       | Gradiva, Arhiv. Datoteko dajte v `public/dokumenti/` |
-| `media/`              | video (YouTube/Vimeo) in avdio (.mp3)              | Aktualno → Video in avdio                            |
 | `pages/`              | besedilne strani (Biodinamika, O društvu ...)      | pot datoteke je naslov strani                        |
+
+**Besedilne strani** dobijo obliko samodejno ob gradnji ([src/lib/rehype-prose.js](src/lib/rehype-prose.js)), Markdown ostane navaden:
+
+- vsak `##` z besedilom je poglavje; strani s tremi ali več poglavji imajo na širokem zaslonu ob strani seznam »Na tej strani«;
+- seznam samih povezav postane kartice s puščico;
+- citat, ki se konča z odstavkom »– Ime«, dobi ime kot podpis.
+
+Z `template: people` v glavi strani (Pomembne osebnosti) je vsak `##` ena oseba. Pod naslov po vrsti napišite: sliko (portret, sicer so začetnice), **krepko vrstico z vlogo** in seznam ključnih dejstev. Kar izpustite, se ne pokaže.
+
+V meniju so le glavne strani razdelka; stran z `inMenu: false` v [src/data/nav.ts](src/data/nav.ts) je dosegljiva s kartic na strani razdelka in z zavihki pod naslovom vsake strani razdelka (kratek napis zavihka je `tabLabel`).
 
 Nov dogodek je ena datoteka, npr. `src/content/events/moj-dogodek.md`:
 
@@ -76,7 +85,7 @@ Stran dogodka samodejno dobi obrazec za prijavo (če je `required: true`), zemlj
 
 V [public/admin/](public/admin/) je pripravljen **Decap CMS**: urejevalnik v brskalniku na naslovu `/admin/`, ki piše v iste Markdown datoteke (vsaka sprememba je zapis v Gitu). Obrazci so v slovenščini in ustrezajo shemam vsebin.
 
-Uredniki vidijo Dogodke, Novice in članke, Fotogalerije ter Gradiva in dokumente. Besedilne strani, Kmetije ter Video in avdio so v urejevalniku skrite (`hide: true`) in se urejajo v kodi.
+Uredniki vidijo Dogodke, Novice in članke, Fotogalerije ter Gradiva in dokumente. Besedilne strani in Kmetije so v urejevalniku skrite (`hide: true`) in se urejajo v kodi.
 
 **Prijava urednikov: [DecapBridge](https://decapbridge.com/)** (brezplačno do 10 urednikov). Uredniki ne potrebujejo GitHub računa: dobijo vabilo po e-pošti in se prijavijo z Googlom ali z geslom.
 
@@ -88,7 +97,7 @@ Uredniki vidijo Dogodke, Novice in članke, Fotogalerije ter Gradiva in dokument
 
 Vsaka shranitev je zapis v vejo `main`, po katerem se stran zgradi znova (približno 2 minuti). Ker uredniki pišejo v `main`, pred lokalnim delom vedno zaženite `git pull --rebase`.
 
-`npm test` preveri, da se polja v obrazcu ujemajo s shemami vsebin. Teče tudi na GitHubu pred vsako gradnjo. Lokalni preizkus urejevalnika: `npx decap-server` v drugem oknu, nato `/admin/` ob `npm run dev`.
+`npm test` preveri, da se polja v obrazcu ujemajo s shemami vsebin, ter meni in zavihke, seznam »Na tej strani«, obliko besedilnih strani in kartice oseb; vsako besedilno stran tudi upodobi z obliko in brez nje ter preveri, da se ni izgubila nobena beseda. Teče tudi na GitHubu pred vsako gradnjo. Lokalni preizkus urejevalnika: `npx decap-server` v drugem oknu, nato `/admin/` ob `npm run dev`.
 
 ### Selitev na Neoserv: urejevalnik
 
@@ -114,7 +123,7 @@ Iskanje na `/iskanje/` poteka v brskalniku nad datoteko `search-index.json`, ki 
 
 ## Zasebnost
 
-Zemljevidi (Google) in video (YouTube/Vimeo) se naložijo šele po kliku na gumb, pisave so lastne. Stran zato ne potrebuje piškotkovnega obvestila, dokler ne dodate analitike ali drugih vdelav. Besedilo na `/zasebnost/` je izhodišče in ga mora pregledati odgovorna oseba društva.
+Zemljevidi (Google) se naložijo šele po kliku na gumb, pisave so lastne. Stran zato ne potrebuje piškotkovnega obvestila, dokler ne dodate analitike ali drugih vdelav. Besedilo na `/zasebnost/` je izhodišče in ga mora pregledati odgovorna oseba društva.
 
 ## Starejši naslovi
 
@@ -124,7 +133,7 @@ Stari naslovi WordPress (`/pridelovalci`, `/ekoloska-kmetija-*`, `/kontakti`, `/
 
 Naslednje je **vzorčno** in ga je treba nadomestiti z resničnim gradivom:
 
-- **Fotografije.** Novice, kmetije in posnetki brez svoje slike dobijo fotografijo iz knjižnice ([src/assets/photos/knjiznica/](src/assets/photos/knjiznica/), [src/lib/photos.ts](src/lib/photos.ts)); vsaka objava ima vedno isto. Knjižnico napolnite s fotografijami iz mape »Ajda-Oblikovanje/Slike-spletna-stran«. Vzorčni galeriji in PDF-ji so ustvarjeni z `node scripts/generate-sample-assets.mjs`. Prave fotografije dodajte v vsebine (`image:`).
+- **Fotografije.** Novice in kmetije brez svoje slike dobijo fotografijo iz knjižnice ([src/assets/photos/knjiznica/](src/assets/photos/knjiznica/), [src/lib/photos.ts](src/lib/photos.ts)); vsaka objava ima vedno isto. Knjižnico napolnite s fotografijami iz mape »Ajda-Oblikovanje/Slike-spletna-stran«. Vzorčni galeriji in PDF-ji so ustvarjeni z `node scripts/generate-sample-assets.mjs`. Prave fotografije dodajte v vsebine (`image:`).
 - **Fotografije polja ajde** v [src/assets/photos/](src/assets/photos/) (glava domače strani, glave podstrani, uvod, pas »Včlanitev«) so z [Unsplash](https://unsplash.com/license) (brezplačna uporaba, navedba avtorja ni obvezna). Ko bo društvo imelo lastne fotografije, zamenjajte datoteke z istim imenom: `ajdovo-polje.jpg` (široka krajina z nebom v zgornji polovici), `ajda-cvet.jpg`, `cvetoca-ajda.jpg`.
 - **Logotip.** Barvni (`logo-barvni.png`) in črni (`logo-crni.png`, za tiskovine; na strani se ne uporablja) logotip v [src/assets/brand/](src/assets/brand/) sta začasno narejena iz JPG datotek (prosojno ozadje). Ko bodo na voljo SVG datoteke, jih dodajte v isto mapo in zamenjajte ime datoteke v [src/assets/brand/logo.ts](src/assets/brand/logo.ts) (glava in noga ga prebereta od tam), nato preverite z `npm run build`. Ikona strani (`public/favicon.png`, `public/apple-touch-icon.png`) je izrez slikovnega dela logotipa; lahko jo zamenjate z `Ajda-favicon.png` iz mape »Ajda-Oblikovanje«.
 - **Dogodki, novice, članki, galerije, dokumenti** so primeri. Izjema so podatki o kmetijah in kontaktih, prepisani s stare strani.

@@ -19,7 +19,6 @@ export const icons = {
   jar: '<path d="M8 3h8M9 3v3l-3 4v9a2 2 0 002 2h8a2 2 0 002-2v-9l-3-4V3"/><path d="M6 12h12"/>',
   download: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
   image: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.800"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
-  play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.500l5.500 3.500-5.500 3.500z"/>',
   headphones: '<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.500"/><rect x="17" y="14" width="4" height="6" rx="1.500"/>',
   institution: '<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',
   archive: '<rect x="3" y="4" width="18" height="5" rx="1.500"/><path d="M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9M10 13h4"/>',

@@ -2,11 +2,15 @@
 title: "Pomembne osebnosti za biološko-dinamično metodo kmetovanja"
 lead: "Utemeljitelj biodinamike je Rudolf Steiner. Njegovo delo je s 60-letnim znanstvenoraziskovalnim delom nadaljevala Marija Thun. Meta Vrhunc je biodinamiko pripeljala v Slovenijo in velja za eno najpomembnejših strokovnih avtoritet na tem področju v naši državi."
 nextStep: learn
+template: people
 ---
 
 ## Rudolf Steiner (1861–1925)
 
 **Utemeljitelj biološko-dinamične metode kmetovanja**
+
+- 1924: osem predavanj o kmetijstvu v Koberwitzu
+- Okoli 40 knjig in več kot 6000 predavanj
 
 Rudolf Steiner se je rodil leta 1861 v Kraljevcu (tedanja Avstro-Ogrska, danes Hrvaška) in umrl leta 1925 v Dornachu v Švici. Na Dunaju je študiral naravoslovne predmete in spoznal Goethejevo delo o spremembah v življenju rastlin. Proučeval je tudi dela drugih filozofov tedanjega časa.
 
@@ -29,6 +33,9 @@ Več informacij o dr. Rudolfu Steinerju najdete na povezavah:
 ## Marija Thun (1922–2012)
 
 **Raziskovalka kozmičnih ritmov v biološko-dinamični metodi**
+
+- 1963: prvi setveni priročnik
+- Več kot 20 obiskov Slovenije od leta 1985
 
 Marija Thun se je rodila v Nemčiji. Bila je kmečka hči. Že od mladosti se je zanimala za rastline. K drugačnemu opazovanju rastlin jo je spodbudila Steinerjeva knjižica *Praktično izoblikovanje sposobnosti razmišljanja*.
 
@@ -60,6 +67,9 @@ Setveni koledar Marije Thun se uporablja še danes, njegovo pripravo pa so po nj
 ## Meta Vrhunc
 
 **Začetnica biološko-dinamične metode v Sloveniji**
+
+- Več kot 500 organiziranih in prevedenih predavanj
+- Soustanoviteljica društva Ajda Vrzdenec (1991)
 
 Meta Vrhunc je ena najpomembnejših osebnosti slovenskega biodinamičnega gibanja. Delala je kot ekonomistka in prevajalka v Nemčiji. Ob bolezni svojega otroka je iskala možnosti pomoči in se ob tem srečala z antropozofsko medicino. Antropozofija je povsem spremenila njeno življenje. Ko ji je po naključju prišla v roke knjižica Marije Thun, je izvedela, da je Steiner podal tudi svoje videnje kmetijstva. Stopila je v stik z avtorico, Marijo Thun, ki ji je obljubila podporo pri uvajanju biodinamike v Sloveniji. Odpovedala se je delu v tujini, se vrnila in se povsem posvetila delu z biodinamiko, ki jo je čutila in jo še čuti kot prvo nalogo tega časa.
 

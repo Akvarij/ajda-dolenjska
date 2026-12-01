@@ -68,9 +68,6 @@ export const GET: APIRoute = async () => {
   for (const d of await getCollection('documents')) {
     add({ t: d.data.title, u: d.data.file, k: 'Dokument', s: d.data.description, b: d.data.speaker ?? '' });
   }
-  for (const m of await getCollection('media')) {
-    add({ t: m.data.title, u: '/aktualno/video-in-avdio/', k: m.data.kind === 'video' ? 'Video' : 'Avdio', s: m.data.description, b: '' });
-  }
   // Hand-built pages (contact, membership, ...) come from the navigation data.
   for (const section of nav) {
     for (const c of section.children) add({ t: c.label, u: c.href, k: section.label, s: c.description, b: '' });

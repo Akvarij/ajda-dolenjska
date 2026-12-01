@@ -1,12 +1,12 @@
 ---
-import { nav, utilityLinks, joinHref, toneFor } from '@/data/nav';
+import { nav, utilityLinks, joinHref, toneFor, menuItemsOf, sectionForPath } from '@/data/nav';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { logo } from '@/assets/brand/logo';
 import { url, stripBase } from '@/lib/url';
 
 const path = stripBase(Astro.url.pathname);
-const currentKey = nav.find((s) => path.startsWith(s.href))?.key;
+const currentKey = sectionForPath(path)?.key;
 ---
 
 <nav class="topbar" aria-label="Pomožne povezave">
@@ -43,7 +43,7 @@ const currentKey = nav.find((s) => path.startsWith(s.href))?.key;
               </a>
               <div class="dropdown">
                 <ul>
-                  {s.children.map((c) => (
+                  {menuItemsOf(s).map((c) => (
                     <li>
                       <a href={url(c.href)} aria-current={c.href === path ? 'page' : undefined}>
                         <Icon name={c.icon} size={20} />
@@ -51,6 +51,12 @@ const currentKey = nav.find((s) => path.startsWith(s.href))?.key;
                       </a>
                     </li>
                   ))}
+                  <li class="all-pages">
+                    <a href={url(s.href)} aria-current={s.href === path ? 'page' : undefined}>
+                      <span>Vse strani</span>
+                      <Icon name="arrow-right" size={20} />
+                    </a>
+                  </li>
                 </ul>
               </div>
             </li>
@@ -94,13 +100,18 @@ const currentKey = nav.find((s) => path.startsWith(s.href))?.key;
               <Icon name="chevron-down" size={22} class="chev" />
             </summary>
             <ul>
-              {s.children.map((c) => (
+              {menuItemsOf(s).map((c) => (
                 <li>
                   <a href={url(c.href)} aria-current={c.href === path ? 'page' : undefined}>
                     {c.label}
                   </a>
                 </li>
               ))}
+              <li class="all-pages">
+                <a href={url(s.href)} aria-current={s.href === path ? 'page' : undefined}>
+                  Vse strani →
+                </a>
+              </li>
             </ul>
           </details>
         ))
@@ -386,6 +397,9 @@ const currentKey = nav.find((s) => path.startsWith(s.href))?.key;
   .m-group li a[aria-current] {
     color: var(--c-link);
   }
+  .m-group .all-pages a {
+    color: var(--c-link);
+  }
   .m-cta {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -546,6 +560,16 @@ const currentKey = nav.find((s) => path.startsWith(s.href))?.key;
     }
     .dropdown a[aria-current] {
       background: var(--tone);
+    }
+    /* The way to the pages left out of the dropdown */
+    .dropdown .all-pages {
+      margin-top: 0.3rem;
+      padding-top: 0.3rem;
+      border-top: 1px solid var(--c-line);
+    }
+    .dropdown .all-pages a {
+      justify-content: space-between;
+      color: var(--c-link);
     }
   }
 </style>

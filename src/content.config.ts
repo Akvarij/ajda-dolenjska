@@ -23,17 +23,8 @@ const pages = defineCollection({
       links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
       /** Which "what next?" suggestion to show at the end of the page. */
       nextStep: z.enum(['learn', 'join', 'none']).default('learn'),
-      people: z
-        .array(
-          z.object({
-            name: z.string(),
-            role: z.string(),
-            phone: optional(z.string()),
-            email: optional(z.string()),
-            bio: optional(z.string()),
-          }),
-        )
-        .optional(),
+      /** `people`: each `##` is one person, shown as a card (src/lib/person-card.js). */
+      template: z.enum(['default', 'people']).default('default'),
     }),
 });
 
@@ -149,17 +140,4 @@ const documents = defineCollection({
   }),
 });
 
-/** Video (YouTube/Vimeo link) and audio (direct file URL) recordings. */
-const media = defineCollection({
-  loader: md('media'),
-  schema: z.object({
-    title: z.string(),
-    kind: z.enum(['video', 'avdio']),
-    date: z.coerce.date(),
-    description: z.string(),
-    url: z.string().url(),
-    duration: optional(z.string()),
-  }),
-});
-
-export const collections = { pages, events, news, farms, albums, documents, media };
+export const collections = { pages, events, news, farms, albums, documents };

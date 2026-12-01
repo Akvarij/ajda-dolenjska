@@ -2,8 +2,10 @@
 import { getCollection, render } from 'astro:content';
 import ContentPage from '@/layouts/ContentPage.astro';
 import Pic from '@/components/Pic.astro';
-import Icon from '@/components/Icon.astro';
-import { telHref } from '@/config/site';
+import PageToc from '@/components/PageToc.astro';
+import { hasToc, tocOf } from '@/lib/toc.js';
+import { toneFor } from '@/data/nav';
+import { stripBase } from '@/lib/url';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
@@ -11,60 +13,42 @@ export async function getStaticPaths() {
 }
 
 const { page } = Astro.props;
-const { Content } = await render(page);
-const { title, lead, image, imageAlt, headerImage, nextStep, people, links } = page.data;
+const { Content, headings } = await render(page);
+const { title, lead, image, imageAlt, headerImage, nextStep, links } = page.data;
+const toc = hasToc(headings) ? tocOf(headings) : [];
+const hasAside = Boolean(image) || toc.length > 0;
 ---
 
 <ContentPage title={title} lead={lead} nextStep={nextStep} headerImage={headerImage} links={links}>
-  <div class:list={['layout', image && 'layout--image']}>
+  <div class:list={['layout', hasAside && 'layout--aside']} data-tone={toneFor(stripBase(Astro.url.pathname))}>
     <div class="prose">
       <Content />
     </div>
     {
-      image && (
-        <figure class="figure">
-          <Pic image={image} alt={imageAlt} ratio="4 / 5" sizes="(min-width: 900px) 30vw, 100vw" loading="eager" />
-        </figure>
+      hasAside && (
+        <aside class:list={['aside', !image && 'aside--wide-only']}>
+          {image && (
+            <figure class="figure">
+              <Pic image={image} alt={imageAlt} ratio="4 / 5" sizes="(min-width: 960px) 18rem, 100vw" loading="eager" />
+            </figure>
+          )}
+          {toc.length > 0 && <PageToc entries={toc} />}
+        </aside>
       )
     }
   </div>
-
-  {
-    people && people.length > 0 && (
-      <div class="grid grid--3 people">
-        {people.map((p) => (
-          <article class="card" data-tone="olive">
-            <div class="card__body">
-              <span class="avatar"><Icon name="user" size={34} /></span>
-              <h2>{p.name}</h2>
-              <p class="role">{p.role}</p>
-              {p.bio && <p>{p.bio}</p>}
-              <ul class="facts">
-                {p.phone && (
-                  <li><Icon name="phone" size={20} /><a href={telHref(p.phone)}>{p.phone}</a></li>
-                )}
-                {p.email && (
-                  <li><Icon name="mail" size={20} /><a href={`mailto:${p.email}`}>{p.email}</a></li>
-                )}
-              </ul>
-            </div>
-          </article>
-        ))}
-      </div>
-    )
-  }
 </ContentPage>
 
 <style>
-  .layout--image {
+  /* One grid on every page with a side column, so the text sits in the same place from page to page */
+  .layout--aside {
     display: grid;
     gap: 2.5rem 4rem;
     align-items: start;
   }
-  @media (min-width: 960px) {
-    .layout--image {
-      grid-template-columns: 1fr 22rem;
-    }
+  .aside {
+    display: grid;
+    gap: 2rem;
   }
   .figure {
     margin: 0;
@@ -73,21 +57,26 @@ const { title, lead, image, imageAlt, headerImage, nextStep, people, links } = p
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
   }
-  .people {
-    margin-top: 2.5rem;
+  /* "Na tej strani" is for wide screens only: a narrow screen shows the image, if any, and no list */
+  .aside :global(.page-toc) {
+    display: none;
   }
-  .avatar {
-    display: grid;
-    place-items: center;
-    width: 4.5rem;
-    height: 4.5rem;
-    margin-bottom: 0.5rem;
-    border-radius: 50%;
-    background: var(--tone);
-    color: var(--c-ink);
+  @media (max-width: 959px) {
+    .aside--wide-only {
+      display: none;
+    }
   }
-  .role {
-    font-weight: 700;
-    color: var(--c-link) !important;
+  @media (min-width: 960px) {
+    .layout--aside {
+      grid-template-columns: minmax(0, 68ch) 18rem;
+      justify-content: start;
+    }
+    .aside {
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+    }
+    .aside :global(.page-toc) {
+      display: block;
+    }
   }
 </style>
