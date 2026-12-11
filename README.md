@@ -32,7 +32,7 @@ Vsaka sprememba na veji `main` se samodejno objavi prek [.github/workflows/deplo
 | Oblika vsebin (obvezna polja ...)                                  | [src/content.config.ts](src/content.config.ts)           |
 | Barve (iz oblikovalskega dokumenta, ena na vrsto vsebine), pisave Merriweather in Source Sans 3, najmanjša velikost pisave (`--fs-min`, 16 px) | [src/styles/global.css](src/styles/global.css) (`:root`), `toneFor` v [src/data/nav.ts](src/data/nav.ts) |
 | Komponente (kartice, obrazci, koledar ...)                         | [src/components/](src/components/)                       |
-| Fotografija v glavi strani (mirna, brez animacij)                  | [src/components/FieldBackdrop.astro](src/components/FieldBackdrop.astro) |
+| Fotografija v glavi strani (mirna, brez animacij; ena na razdelek) | [src/components/FieldBackdrop.astro](src/components/FieldBackdrop.astro), `headerPhotoFor` v [src/lib/photos.ts](src/lib/photos.ts) |
 | Animacije ob drsenju, plavajoča glava, gumb »na vrh«               | [src/scripts/motion.ts](src/scripts/motion.ts)           |
 | Strani                                                             | [src/pages/](src/pages/)                                 |
 
@@ -97,7 +97,7 @@ Uredniki vidijo Dogodke, Novice in članke, Fotogalerije ter Gradiva in dokument
 
 Vsaka shranitev je zapis v vejo `main`, po katerem se stran zgradi znova (približno 2 minuti). Ker uredniki pišejo v `main`, pred lokalnim delom vedno zaženite `git pull --rebase`.
 
-`npm test` preveri, da se polja v obrazcu ujemajo s shemami vsebin, ter meni in zavihke, seznam »Na tej strani«, obliko besedilnih strani in kartice oseb; vsako besedilno stran tudi upodobi z obliko in brez nje ter preveri, da se ni izgubila nobena beseda. Teče tudi na GitHubu pred vsako gradnjo. Lokalni preizkus urejevalnika: `npx decap-server` v drugem oknu, nato `/admin/` ob `npm run dev`.
+`npm test` preveri, da se polja v obrazcu ujemajo s shemami vsebin, ter meni in zavihke, seznam »Na tej strani«, obliko besedilnih strani in kartice oseb; vsako besedilno stran tudi upodobi z obliko in brez nje ter preveri, da se ni izgubila nobena beseda. Teče tudi na GitHubu pred vsako gradnjo. Po vsaki gradnji (`npm run build`) `scripts/page-header.test.mjs` preveri glave zgrajenih strani: fotografija se naloži takoj (ne »lazy«), razdelek O društvu ima povsod isto fotografijo in preliv med stranmi je ostal v CSS. Lokalni preizkus urejevalnika: `npx decap-server` v drugem oknu, nato `/admin/` ob `npm run dev`.
 
 ### Selitev na Neoserv: urejevalnik
 
@@ -134,7 +134,7 @@ Stari naslovi WordPress (`/pridelovalci`, `/ekoloska-kmetija-*`, `/kontakti`, `/
 Naslednje je **vzorčno** in ga je treba nadomestiti z resničnim gradivom:
 
 - **Fotografije.** Novice in kmetije brez svoje slike dobijo fotografijo iz knjižnice ([src/assets/photos/knjiznica/](src/assets/photos/knjiznica/), [src/lib/photos.ts](src/lib/photos.ts)); vsaka objava ima vedno isto. Knjižnico napolnite s fotografijami iz mape »Ajda-Oblikovanje/Slike-spletna-stran«. Vzorčni galeriji in PDF-ji so ustvarjeni z `node scripts/generate-sample-assets.mjs`. Prave fotografije dodajte v vsebine (`image:`).
-- **Fotografije polja ajde** v [src/assets/photos/](src/assets/photos/) (glava domače strani, glave podstrani, uvod, pas »Včlanitev«) so z [Unsplash](https://unsplash.com/license) (brezplačna uporaba, navedba avtorja ni obvezna). Ko bo društvo imelo lastne fotografije, zamenjajte datoteke z istim imenom: `ajdovo-polje.jpg` (široka krajina z nebom v zgornji polovici), `ajda-cvet.jpg`, `cvetoca-ajda.jpg`.
+- **Fotografije polja ajde** v [src/assets/photos/](src/assets/photos/) (glava domače strani, glave podstrani razen razdelka O društvu, uvod, pas »Včlanitev«) so z [Unsplash](https://unsplash.com/license) (brezplačna uporaba, navedba avtorja ni obvezna). Ko bo društvo imelo lastne fotografije, zamenjajte datoteke z istim imenom: `ajdovo-polje.jpg` (široka krajina z nebom v zgornji polovici), `ajda-cvet.jpg`, `cvetoca-ajda.jpg`. Vse strani razdelka O društvu imajo v glavi fotografijo društva `setev-na-njivi.jpg` (`SECTION_PHOTOS` v [src/lib/photos.ts](src/lib/photos.ts)); zato v tem razdelku polja »Slika v glavi strani« ne izpolnjujte: fotografija bi se med zavihki spet menjala, gradnja pa to zavrne.
 - **Logotip.** Barvni (`logo-barvni.png`) in črni (`logo-crni.png`, za tiskovine; na strani se ne uporablja) logotip v [src/assets/brand/](src/assets/brand/) sta začasno narejena iz JPG datotek (prosojno ozadje). Ko bodo na voljo SVG datoteke, jih dodajte v isto mapo in zamenjajte ime datoteke v [src/assets/brand/logo.ts](src/assets/brand/logo.ts) (glava in noga ga prebereta od tam), nato preverite z `npm run build`. Ikona strani (`public/favicon.png`, `public/apple-touch-icon.png`) je izrez slikovnega dela logotipa; lahko jo zamenjate z `Ajda-favicon.png` iz mape »Ajda-Oblikovanje«.
 - **Dogodki, novice, članki, galerije, dokumenti** so primeri. Izjema so podatki o kmetijah in kontaktih, prepisani s stare strani.
 - **Vodstvo** vsebuje samo kontaktno osebo.
@@ -145,4 +145,4 @@ Naslednje je **vzorčno** in ga je treba nadomestiti z resničnim gradivom:
 - **Članski del** (iz načrta): `/clani/` je za zdaj pregled bližnjic za člane brez prijave, saj statična stran ne more varovati vsebin. Za pravo prijavo je treba izbrati gostovanje z zaščito (npr. Cloudflare Access ali Netlify z geslom) ali ločeno aplikacijo. Takrat se lahko gumba »Postani član« za prijavljene člane skrijeta (oznaka `data-join` je že na vseh).
 - **Objave iz družbenih omrežij po #oznaki:** zahteva zunanjo storitev (npr. Behold, Elfsight) ali Meta API s ključem. Povezave do profilov nastavite v `site.social`; prikažejo se samo izpolnjene.
 - **Prijava na dogodke z omejenim številom mest** in potrditvena e-pošta zahtevata zalednega ponudnika obrazcev.
-- **Animacije:** na željo društva so fotografije mirne (brez približevanja), čebel, cvetnega prahu in oblakov ni več. Ostala so le razkrivanje ob drsenju in prehodi gumbov; obiskovalci z vklopljenim »zmanjšanim gibanjem« vidijo stran brez premikanja.
+- **Animacije:** na željo društva so fotografije mirne (brez približevanja), čebel, cvetnega prahu in oblakov ni več. Ostali so le razkrivanje ob drsenju, prehodi gumbov in mehak preliv med stranmi (Chrome, Edge, Safari); glava podstrani se ob vsakem kliku ne izrisuje znova; obiskovalci z vklopljenim »zmanjšanim gibanjem« vidijo stran brez premikanja.

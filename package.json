@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && node --test scripts/page-header.test.mjs",
     "preview": "astro preview",
     "test": "astro sync && node --test scripts/cms-config.test.mjs scripts/optional-field.test.mjs scripts/nav.test.mjs scripts/toc.test.mjs scripts/rehype-prose.test.mjs scripts/person-card.test.mjs scripts/pages-corpus.test.mjs",
     "astro": "astro"

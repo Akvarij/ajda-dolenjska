@@ -7,6 +7,9 @@ interface Props {
   variant?: 'badge' | 'footer';
 }
 const { variant = 'badge' } = Astro.props;
+// The badge is in the header of every page: drawn in the first frame (`decoding="sync"`),
+// so it doesn't blink
+const decoding = variant === 'badge' ? 'sync' : 'async';
 const alt = 'Ajda Dolenjska, društvo za biološko-dinamično gospodarjenje';
 ---
 
@@ -17,6 +20,7 @@ const alt = 'Ajda Dolenjska, društvo za biološko-dinamično gospodarjenje';
   sizes={variant === 'badge' ? '6rem' : '10rem'}
   class:list={['logo', `logo--${variant}`]}
   loading={variant === 'badge' ? 'eager' : 'lazy'}
+  decoding={decoding}
 />
 
 <style>

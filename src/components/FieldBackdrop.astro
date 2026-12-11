@@ -22,6 +22,9 @@ const hero = variant === 'hero';
 // The buckwheat photo has a hazy white sky, so it gets a blue tint and a drawn sun.
 // Other photos keep their own sky and light.
 const paintSky = photo === field;
+// On portrait screens the photo is cropped to the screen's height, so it needs to be
+// about 1.5× that wide; sizing by width alone made phones load a blurry, too-small copy.
+const sizes = hero ? '(orientation: portrait) 150vh, 100vw' : '(min-width: 900px) 60vw, (orientation: portrait) 100vh, 100vw';
 ---
 
 <div
@@ -30,17 +33,17 @@ const paintSky = photo === field;
   aria-hidden="true"
 >
   <div class="field__frame">
+    {/* Always at the top of the page: loaded first and drawn in the first frame, so switching pages doesn't blink */}
     <Image
       class="field__photo"
       src={photo}
       alt=""
       widths={(hero ? [800, 1280, 1800, 2400] : [800, 1280, 1800]).filter((w) => w <= photo.width)}
-      // On portrait screens the photo is cropped to the screen's height, so it needs to be
-      // about 1.5× that wide; sizing by width alone made phones load a blurry, too-small copy.
-      sizes={hero ? '(orientation: portrait) 150vh, 100vw' : '(min-width: 900px) 60vw, (orientation: portrait) 100vh, 100vw'}
+      sizes={sizes}
       quality={85}
-      loading={hero ? 'eager' : 'lazy'}
-      fetchpriority={hero ? 'high' : 'auto'}
+      loading="eager"
+      fetchpriority="high"
+      decoding="sync"
     />
     {paintSky && <div class="field__sky" />}
   </div>

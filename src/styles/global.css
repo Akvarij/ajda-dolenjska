@@ -997,6 +997,13 @@ textarea:focus {
   translate: none;
 }
 
+/* Going to another page cross-fades in Chrome, Edge and Safari: the old page stays until the
+   new one is ready, and what both share (menu, header photo) stays still. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
 
 /* Elements that only fade in when the page loads. */
 @keyframes rise {

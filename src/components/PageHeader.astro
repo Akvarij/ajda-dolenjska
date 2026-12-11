@@ -2,16 +2,19 @@
 import Breadcrumbs from './Breadcrumbs.astro';
 import FieldBackdrop from './FieldBackdrop.astro';
 import type { ImageMetadata } from 'astro';
+import { headerPhotoFor } from '@/lib/photos';
+import { stripBase } from '@/lib/url';
 
 interface Props {
   title: string;
   lead?: string;
   eyebrow?: string;
   crumbs?: { label: string; href?: string }[];
-  /** Background photo; the buckwheat field when not given. */
+  /** Background photo; otherwise the section's photo, else the buckwheat field. */
   photo?: ImageMetadata;
 }
-const { title, lead, eyebrow, crumbs = [], photo } = Astro.props;
+const { title, lead, eyebrow, crumbs = [] } = Astro.props;
+const photo = Astro.props.photo ?? headerPhotoFor(stripBase(Astro.url.pathname));
 ---
 
 <header class:list={['page-header', { 'page-header--photo': photo }]}>
@@ -62,18 +65,6 @@ const { title, lead, eyebrow, crumbs = [], photo } = Astro.props;
   .page-header__inner {
     position: relative;
     z-index: 1;
-  }
-  .page-header__inner > * {
-    animation: rise 0.9s var(--ease-out) both;
-  }
-  .page-header__inner > :nth-child(2) {
-    animation-delay: 0.08s;
-  }
-  .page-header__inner > :nth-child(3) {
-    animation-delay: 0.16s;
-  }
-  .page-header__inner > :nth-child(n + 4) {
-    animation-delay: 0.24s;
   }
   .page-header h1 {
     margin-bottom: 0.35em;

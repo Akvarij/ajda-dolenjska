@@ -237,7 +237,7 @@ collections:
     fields:
       - { label: Naslov, name: title, widget: string }
       - { label: Uvodno besedilo, name: lead, widget: text, required: false }
-      - { label: Slika v glavi strani, name: headerImage, widget: image, required: false, hint: 'Fotografija za naslovom strani. Brez nje je tam ajdovo polje.' }
+      - { label: Slika v glavi strani, name: headerImage, widget: image, required: false, hint: 'Fotografija za naslovom strani. Brez nje je tam fotografija razdelka, drugje ajdovo polje. V razdelku O društvu je ne izpolnjujte: vsi zavihki imajo isto fotografijo.' }
       - label: Gumbi pod naslovom
         name: links
         widget: list
